@@ -1,0 +1,158 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Printout</title>
+    <style>
+        /* Smooth UI styling */
+        body {
+            font-family: "Poppins", sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            width: 90%;
+            max-width: 700px;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        label {
+            font-weight: 500;
+            color: #333;
+            font-size: 15px;
+        }
+        .form-control, .form-select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            margin-top: 5px;
+        }
+        .form-check-label {
+            font-size: 14px;
+            color: #444;
+        }
+        .btn-primary {
+            width: 100%;
+            background: #5063F0;
+            border: none;
+            padding: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-primary:hover {
+            background: #4050c1;
+        }
+        .alert {
+            border-radius: 8px;
+            padding: 15px;
+            font-size: 14px;
+        }
+        .alert h4 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+        .instructions {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+        .instructions h3 {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .instructions ul {
+            padding-left: 20px;
+            font-size: 14px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Order Printouts</h1>
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="{{ form.pdf_file.id_for_label }}">PDF File</label>
+                {{ form.pdf_file }}
+            </div>
+            <div class="mb-3">
+                <label>Color Option</label>
+                <div>{{ form.color_option }}</div>
+            </div>
+            <div class="mb-3">
+                <label for="{{ form.pickup_location.id_for_label }}">Pickup Location</label>
+                {{ form.pickup_location }}
+            </div>
+            <div class="mb-3 form-check">
+                {{ form.fast_option }}
+                <label class="form-check-label" for="{{ form.fast_option.id_for_label }}">Fast Option</label>
+            </div>
+            <div class="mb-3">
+                <label>Payment Method</label>
+                <div>{{ form.payment_method }}</div>
+            </div>
+            <button type="submit" class="btn-primary">Place Order</button>
+        </form>
+
+        {% if order %}
+        <div class="alert alert-success mt-4">
+            <h4>Order Confirmation!</h4>
+            <p>Your order has been placed successfully.</p>
+            <p><strong>Order ID:</strong> {{ order.id }}</p>
+            <p><strong>Status:</strong> {{ order.status }}</p>
+            <p><strong>Pickup Location:</strong> {{ order.pickup_location }}</p>
+            <p><strong>Payment Method:</strong> {{ order.payment_method }}</p>
+
+            {% if qr_code_path %}
+                <div class="mt-3 text-center">
+                    <h5>Payment QR Code</h5>
+                    <img src="{{ qr_code_path }}" alt="QR Code for Payment" class="img-fluid" style="max-width: 200px;">
+                </div>
+            {% endif %}
+            
+            <a href="{% url 'upi_payment' order.id %}" class="btn-primary d-block text-center mt-3">Pay with UPI</a>
+        </div>
+        {% endif %}
+
+        <div class="instructions">
+            <h3>Instructions</h3>
+            <ul>
+                <li>Ensure files are in PDF format only.</li>
+                <li>Double-check the content before submitting the order.</li>
+                <li>Review print settings like color option and any special requirements.</li>
+                <li>Once the order is placed, you will receive an order confirmation message.</li>
+                <li>For UPI payments, a payment gateway will be initiated upon order confirmation.</li>
+                <li>For Cash on Delivery (COD), payment will be collected upon delivery or pickup.</li>
+                <li>Select the correct pickup location, as changes cannot be made later.</li>
+                <li>Allow sufficient time for your printout to be completed.</li>
+                <li>Bring your order number or ID when picking up your prints.</li>
+                <li>Consider printing only essential documents to reduce environmental impact.</li>
+            </ul>
+        </div>
+    </div>
+
+</body>
+</html>

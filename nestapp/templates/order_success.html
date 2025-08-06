@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Success</title>
+    <style>
+        /* Smooth UI styling */
+        body {
+            font-family: "Poppins", sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            width: 90%;
+            max-width: 500px;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        h1 {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        p {
+            font-size: 15px;
+            color: #555;
+            margin-bottom: 20px;
+        }
+        .btn-primary {
+            display: inline-block;
+            background: #5063F0;
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+        .btn-primary:hover {
+            background: #4050c1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Thank You for Your Order!</h1>
+        <p>Your order has been placed successfully. We will notify you when it is ready for pickup.</p>
+        <p><strong>Note:</strong> Your order will be confirmed once your payment is verified.</p>
+        <a href="{% url 'my_orders' %}" class="btn-primary">View My Orders</a>
+    </div>
+
+</body>
+</html>

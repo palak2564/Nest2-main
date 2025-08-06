@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="container my-4">
+    <h2 class="text-center mb-4">UPI Payment</h2>
+Copy<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h4>Order Details</h4>
+            </div>
+            <div class="card-body">
+                <p><strong>Order ID:</strong> {{ order.order_id }}</p>
+                <p><strong>Total Amount:</strong> ₹{{ order.price }}</p>
+                <p><strong>Status:</strong> {{ order.get_status_display }}</p>
+                
+                <!-- Cost Calculation Breakdown -->
+                <div class="mt-3 pt-3 border-top">
+                    <h5>Cost Breakdown</h5>
+                    <table class="table table-sm">
+                        <tbody>
+                            <tr>
+                                <td>Subtotal:</td>
+                                <td>₹{{ order.subtotal }}</td>
+                            </tr>
+                            <tr>
+                                <td>Shipping:</td>
+                                <td>₹{{ order.shipping_cost }}</td>
+                            </tr>
+                            <tr>
+                                <td>Tax (GST):</td>
+                                <td>₹{{ order.tax }}</td>
+                            </tr>
+                            <tr class="fw-bold">
+                                <td>Total:</td>
+                                <td>₹{{ order.price }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-header">
+                <h4>Scan QR Code to Pay</h4>
+            </div>
+            <div class="card-body text-center">
+                <img src="{{ qr_code }}" alt="UPI Payment QR Code" class="img-fluid mb-3" style="max-width: 300px;">
+                
+                <div class="alert alert-info" role="alert">
+                    <strong>Payment Instructions:</strong>
+                    <p class="mb-0">Please scan the QR code or use the UPI ID below to complete the payment.</p>
+                </div>
+                
+                <p class="mt-3">
+                    Use this UPI ID for payment: 
+                    <strong>8962868976@okbizaxis</strong>
+                </p>
+                
+                <form method="post" action="{% url 'confirm_upi_payment' %}" class="mt-4">
+                    {% csrf_token %}
+                    <input type="hidden" name="order_id" value="{{ order.order_id }}">
+                    <button type="submit" class="btn btn-success btn-lg">
+                        I Have Completed the Payment
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+{% endblock %}

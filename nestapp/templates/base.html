@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Nest2{% endblock %}</title>
+</head>
+<body>
+    <header>
+        <h1>Welcome to Nest2</h1>
+    </header>
+
+    <main>
+        {% block content %}
+        <!-- Child templates will insert content here -->
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Nest2</p>
+    </footer>
+</body>
+</html>

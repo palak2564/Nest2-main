@@ -1,0 +1,20 @@
+{% extends 'base.html' %}  <!-- Inherit from the base template -->
+
+{% block title %}
+User Notifications
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1>User Notifications</h1>
+    <ul class="list-group">
+        {% if notifications %}
+            {% for notification in notifications %}
+                <li class="list-group-item">{{ notification }}</li>
+            {% endfor %}
+        {% else %}
+            <li class="list-group-item">No notifications available.</li>
+        {% endif %}
+    </ul>
+</div>
+{% endblock %}

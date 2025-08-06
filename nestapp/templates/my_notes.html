@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Notes</title>
+    <style>
+        /* Smooth and professional UI */
+        body {
+            font-family: "Poppins", sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            width: 400px;
+            text-align: center;
+        }
+        h1 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 20px;
+        }
+        .notes-list {
+            list-style: none;
+            padding: 0;
+        }
+        .note-item {
+            background: #e3e7fc;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+        .note-item:hover {
+            background: #d1d8fc;
+        }
+        .note-link {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            display: block;
+        }
+        .empty-message {
+            color: #888;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>My Notes</h1>
+        <ul class="notes-list">
+            {% for my_note in notes %}
+                <li class="note-item">
+                    <a href="{{ my_note.note.file.url }}" class="note-link">{{ my_note.note.subject }}</a>
+                </li>
+            {% empty %}
+                <li class="empty-message">No notes added yet.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>

@@ -1,0 +1,127 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders</title>
+    <style>
+        /* Smooth, clean, professional UI */
+        body {
+            font-family: "Poppins", sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            width: 80%;
+            max-width: 900px;
+        }
+        h1 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #222;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #5063F0;
+            color: white;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        .btn {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .btn-info {
+            background-color: #5063F0;
+            color: white;
+        }
+        .btn-info:hover {
+            background-color: #3d50c7;
+        }
+        .btn-primary {
+            background-color: #28a745;
+            color: white;
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            width: 150px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .btn-primary:hover {
+            background-color: #218838;
+        }
+        .no-orders {
+            text-align: center;
+            font-size: 16px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>My Orders</h1>
+        {% if orders %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>File Name</th>
+                        <th>Pages</th>
+                        <th>Color Option</th>
+                        <th>Total Amount</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                        <tr>
+                            <td>{{ order.id }}</td>
+                            <td>{{ order.pdf_file.name }}</td>
+                            <td>{{ order.page_count }}</td>
+                            <td>{{ order.color_option }}</td>
+                            <td>₹{{ order.price|floatformat:2 }}</td>
+                            <td>{{ order.status }}</td>
+                            <td>
+                                <a href="{% url 'order_detail' order.id %}" class="btn btn-info">View</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="no-orders">No orders found.</p>
+        {% endif %}
+        <a href="{% url 'landingpage' %}" class="btn btn-primary">Go to Home</a>
+    </div>
+</body>
+</html>

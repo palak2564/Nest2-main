@@ -1,0 +1,176 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Page</title>
+    <link rel="stylesheet" href="{% static 'profile.css' %}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 24px;
+            color: #5063F0;
+            margin-bottom: 15px;
+        }
+
+        .profile-picture {
+            margin-bottom: 20px;
+        }
+
+        .profile-picture img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #5063F0;
+        }
+
+        .upload-btn {
+            display: inline-block;
+            padding: 8px 15px;
+            background: #5063F0;
+            color: white;
+            font-size: 14px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .upload-btn:hover {
+            background: #4050c1;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            font-weight: bold;
+            font-size: 14px;
+            color: #5063F0;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 8px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .form-actions {
+            margin-top: 20px;
+        }
+
+        .save-btn {
+            background: #5063F0;
+            color: white;
+            padding: 10px 15px;
+            font-size: 14px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .save-btn:hover {
+            background: #4050c1;
+        }
+
+        .profile-options {
+            margin-top: 30px;
+        }
+
+        .option-btn {
+            display: inline-block;
+            background: #5063F0;
+            color: white;
+            padding: 10px 15px;
+            font-size: 14px;
+            border-radius: 5px;
+            margin: 5px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .option-btn:hover {
+            background: #4050c1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Profile Page</h1>
+
+        <!-- Profile Picture Section -->
+        <div class="profile-picture">
+            <img src="{{ profile_picture.url|default:'{% static "default_profile.jpg" %}' }}" alt="Profile Picture">
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                <input type="file" id="upload" name="profile_picture" style="display:none;">
+                <label for="upload" class="upload-btn">Change Picture</label>
+            </form>
+        </div>
+
+        <!-- Profile Information Form -->
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="full-name">Full Name</label>
+                <input type="text" id="full-name" name="full_name" value="{{ full_name }}" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+                <label for="dob">Date of Birth</label>
+                <input type="date" id="dob" name="dob" value="{{ dob }}" required>
+            </div>
+            <div class="form-group">
+                <label for="semester">Semester</label>
+                <input type="number" id="semester" name="semester" value="{{ semester }}" min="1" required>
+            </div>
+            <div class="form-group">
+                <label for="year">Year</label>
+                <input type="number" id="year" name="year" value="{{ year }}" min="1" required>
+            </div>
+            <div class="form-group">
+                <label for="branch">Branch</label>
+                <input type="text" id="branch" name="branch" value="{{ branch }}" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" value="{{ email }}" required>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="save-btn">Save</button>
+            </div>
+        </form>
+
+        <!-- Profile Options -->
+        <div class="profile-options">
+            <a href="{% url 'my_notes' %}" class="option-btn">My Notes</a>
+            <a href="{% url 'my_orders' %}" class="option-btn">Previous Order History</a>
+        </div>
+    </div>
+</body>
+</html>

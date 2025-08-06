@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5 text-center">
+    <div class="success-box">
+        <h1>Payment Successful! 🎉</h1>
+        {% if order %}
+            <h3>Order ID: {{ order.id }}</h3>
+            <p><strong>Total Amount:</strong> ₹{{ order.price }}</p>
+            <p><strong>Status:</strong> {{ order.get_status_display }}</p>
+            <p><strong>Note:</strong> Your order will be confirmed once your payment is verified.</p>
+        {% else %}
+            <p>Your payment has been processed successfully!</p>
+        {% endif %}
+
+        <!-- Form to send POST request -->
+        <form action="{% url 'confirm_upi_payment' order.id %}" method="POST">
+            {% csrf_token %}
+            <button type="submit" class="btn-primary">Go to Notifications</button>
+        </form>
+    </div>
+</div>
+
+<style>
+    .success-box {
+        max-width: 500px;
+        background: white;
+        padding: 25px;
+        margin: 0 auto;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        text-align: center;
+    }
+    h1 {
+        font-size: 22px;
+        color: #333;
+        margin-bottom: 15px;
+    }
+    h3 {
+        font-size: 18px;
+        color: #5063F0;
+    }
+    p {
+        font-size: 15px;
+        color: #555;
+        margin-bottom: 20px;
+    }
+    .btn-primary {
+        display: inline-block;
+        background: #5063F0;
+        color: white;
+        text-decoration: none;
+        padding: 10px 15px;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 6px;
+        border: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .btn-primary:hover {
+        background: #4050c1;
+    }
+</style>
+
+{% endblock %}

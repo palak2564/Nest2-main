@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1>Payment Failed</h1>
+    <p>We're sorry, but your payment could not be processed. Please try again.</p>
+    <a href="{% url 'user_notifications' %}" class="btn btn-primary">Go Back to Notifications</a>
+</div>
+{% endblock %}
